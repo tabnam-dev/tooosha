@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hey Rahaf</title>
+    <!-- Google Fonts for clean, simple typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f0c1b;
+            --bg-card: #1c1635;
+            --accent-purple: #9d4edd;
+            --accent-light: #e0aaff;
+            --text-main: #f3eeff;
+            --text-muted: #b3a7d3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Container styling */
+        .container {
+            width: 90%;
+            max-width: 650px;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* --- SCREEN 1: THE ACTIVITY/LOCK --- */
+        #lock-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        h1.title {
+            font-weight: 300;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            color: var(--text-main);
+        }
+
+        .question-box {
+            background: var(--bg-card);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            border-radius: 16px;
+            padding: 40px 30px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .question-box label {
+            display: block;
+            font-size: 1.25rem;
+            color: var(--accent-light);
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            background: rgba(15, 12, 27, 0.6);
+            border: 2px solid rgba(157, 78, 221, 0.4);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.4);
+        }
+
+        button {
+            background: var(--accent-purple);
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #7b2cbf;
+            transform: translateY(-2px);
+        }
+
+        .error-msg {
+            color: #ff4d6d;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            height: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        /* --- SCREEN 2: THE CELEBRATION --- */
+        #success-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--bg-dark);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .correct-text {
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: var(--accent-light);
+            text-shadow: 0 0 30px rgba(224, 170, 255, 0.6);
+            animation: scaleUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .sub-correct-text {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeInSimple 0.5s ease forwards;
+            animation-delay: 0.4s;
+        }
+
+        /* --- SCREEN 3: THE POEM --- */
+        #poem-screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .poem-content {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            line-height: 2;
+            color: var(--text-main);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .poem-content p {
+            margin-bottom: 25px;
+        }
+
+        .divider {
+            height: 1px;
+            width: 60px;
+            background: var(--accent-purple);
+            margin: 40px auto;
+        }
+
+        .kafka-quote {
+            font-family: 'Inter', sans-serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        /* Animations */
+        @keyframes scaleUp {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeInSimple {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-out {
+            opacity: 0 !important;
+            transform: translateY(-30px) !important;
+        }
+
+        .fade-in {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            h1.title { font-size: 2rem; }
+            .correct-text { font-size: 3rem; }
+            .sub-correct-text { font-size: 1.1rem; }
+            .poem-content { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Screen 1: Unlock Activity -->
+        <div id="lock-screen">
+            <h1 class="title">hey rahaf</h1>
+            <div class="question-box">
+                <label for="answer-input">What shines brighter than the stars?</label>
+                <div class="input-wrapper">
+                    <input type="text" id="answer-input" placeholder="Type your answer here..." autocomplete="off">
+                </div>
+                <button onclick="checkAnswer()">Unlock</button>
+                <div id="error-message" class="error-msg">Incorrect. Try again.</div>
+            </div>
+        </div>
+
+        <!-- Screen 3: The Poem Presentation -->
+        <div id="poem-screen">
+            <!-- Updated dynamic header for the second page -->
+            <h1 class="title" style="margin-bottom: 50px;">to you my beloved Rahaf</h1>
+            
+            <div class="poem-content">
+                <p>she is my world, my beginning and end,<br>my greatest adventure, my very best friend</p>
+                <p>the world is a shadow when compared to you<br>the truest of blessings i ever once knew</p>
+                <p>pure is voice that she does own<br>the sweetest comfort that ive ever known</p>
+                <p>the moon looks down from up above<br>admiring her with silent love</p>
+                <p>the stars all talk as she pass<br>like diamonds falling on a glass</p>
+                <p>walk is just like the midnight air,<br>with silent beauty, pretty and rare</p>
+                <p>night sky is huge and deep<br>a quiet space where angels sleep</p>
+                <p>but all its stars would fade from view,<br>the moment my gaze drifts to you.</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="kafka-quote">
+                as kafka once said:<br>
+                “if a million loved you, im one of them and if one loved you that was me, if no one loved you, then know that i am dead”
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Screen 2: Big Correct Intermission Overlay -->
+    <div id="success-screen">
+        <div class="correct-text">CORRECT!</div>
+        <div class="sub-correct-text">it’s because you are my sun</div>
+    </div>
+
+    <script>
+        // Handle "Enter" keypress in input field
+        document.getElementById('answer-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+
+        function checkAnswer() {
+            const input = document.getElementById('answer-input').value.trim().toLowerCase();
+            const errorMsg = document.getElementById('error-message');
+            
+            // Expected answer: othmani
+            if (input === 'othmani') {
+                errorMsg.style.opacity = '0';
+                transitionSequence();
+            } else {
+                errorMsg.style.opacity = '1';
+                // Shake input slightly on error
+                const inputEl = document.getElementById('answer-input');
+                inputEl.style.borderColor = '#ff4d6d';
+                setTimeout(() => inputEl.style.borderColor = 'rgba(157, 78, 221, 0.4)', 500);
+            }
+        }
+
+        function transitionSequence() {
+            const lockScreen = document.getElementById('lock-screen');
+            const successScreen = document.getElementById('success-screen');
+            const poemScreen = document.getElementById('poem-screen');
+
+            // 1. Fade out the question screen
+            lockScreen.classList.add('fade-out');
+
+            setTimeout(() => {
+                lockScreen.style.display = 'none';
+                
+                // 2. Show the giant CORRECT! screen with the subtext
+                successScreen.style.display = 'flex';
+                
+                // 3. Keep messages on screen for 2.2 seconds, then flash out smoothly
+                setTimeout(() => {
+                    successScreen.style.opacity = '0';
+                    successScreen.style.transition = 'opacity 0.6s ease';
+                    
+                    setTimeout(() => {
+                        successScreen.style.display = 'none';
+                        
+                        // 4. Smoothly reveal the final poem screen
+                        poemScreen.style.display = 'block';
+                        // Small browser rendering gap before adding class for transition
+                        setTimeout(() => {
+                            poemScreen.classList.add('fade-in');
+                        }, 50);
+
+                    }, 600);
+                }, 2200);
+
+            }, 600);
+        }
+    </script>
+</body>
+</html>
